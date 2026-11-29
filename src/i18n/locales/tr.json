@@ -1,79 +1,86 @@
 {
-    "common": {
-      "theme": "Tema",
-      "language": "Dil",
-      "dark": "Koyu",
-      "light": "Açık"
+  "common": {
+    "theme": "Tema",
+    "language": "Dil",
+    "dark": "Koyu",
+    "light": "Açık"
+  },
+  "header": {
+    "home": "Ana Sayfa",
+    "features": "Özellikler",
+    "instructions": "Kullanım"
+  },
+  "hero": {
+    "title": "Jade-Diy Cihazınızı Tarayıcınızdan Formatlayın",
+    "description": "Cihazını bağla, model ve versiyon seç ve formatlamaya hemen başla. Bilgisayara ek kurulum gerektirmez.",
+    "getStarted": "Başlayın",
+    "connect": "Bağla",
+    "disconnect": "Bağlantıyı Kes",
+    "selectDevice": "Cihaz seç",
+    "selectBoard": "Cihaz versiyonu seç",
+    "selectFirmware": "Yazılım versiyonu seç",
+    "startFlashing": "Formatlamaya Başla",
+    "flashing": "Formatlanıyor...",
+    "startLogging": "Loglamaya Başla",
+    "stopLogging": "Loglamayı Durdur",
+    "downloadLogs": "Logu İndir",
+    "loggingDescription": "Cihazınızı seçin, işlemi loglayın ve daha sonra indirin.",
+    "loggingDisclaimer": "Bu sitedeki tüm üretici yazılımları Sandmann tarafından kişisel olarak derlenmiştir. Ben Sandmann, sistemin kötüye kullanımı veya güvenlik açıklarından sorumlu değilim. Bu sitenin amacı, Jade DIY'in eski sürümlerini eğitim amaçlı olarak karşılaştırmak ve hataları keşfetmek için kolayca yüklemenizi sağlamaktır. Gerçek kullanım için Jade yazılımını kendiniz derleyip manuel olarak kurmanızı tavsiye ederim.",
+    "keepConfig": "Yapılandırmayı koru"
+  },
+  "features": {
+    "title": "Öne Çıkan Özellikler",
+    "fastFlashing": {
+      "title": "Hızlı Formatlama",
+      "description": "Jade-Diy cihazınızı saniyeler içinde formatlayın."
     },
-    "header": {
-      "home": "Ana Sayfa",
-      "features": "Özellikler",
-      "instructions": "Kullanım"
+    "webBased": {
+      "title": "Tarayıcı Tabanlı",
+      "description": "Bilgisayarınıza kurulum gerektirmez, direkt tarayıcınızı kullanın."
     },
-    "hero": {
-      "title": "Jade-Diy Cihazınızı Tarayıcınızdan Formatlayın",
-      "description": "Cihazını bağla, model ve versiyon seç ve formatlamaya hemen başla. Bilgisayara ek kurulum gerektirmez.",
-      "getStarted": "Başlayın",
-      "connect": "Bağla",
-      "disconnect": "Bağlantıyı Kes",
-      "selectDevice": "Cihaz seç",
-      "selectBoard": "Cihaz versiyonu seç",
-      "selectFirmware": "Yazılım versiyonu seç",
-      "startFlashing": "Formatlamaya Başla",
-      "flashing": "Formatlanıyor...",
-      "startLogging": "Loglamaya Başla",
-      "stopLogging": "Loglamayı Durdur",
-      "downloadLogs": "Logu İndir",
-      "loggingDescription": "Cihazınızı seçin, işlemi loglayın ve daha sonra indirin.",
-
-      "loggingDisclaimer": "Bu sitedeki tüm üretici yazılımları Sandmann tarafından kişisel olarak derlenmiştir. Ben Sandmann, sistemin kötüye kullanımı veya güvenlik açıklarından sorumlu değilim. Bu sitenin amacı, Jade DIY'in eski sürümlerini eğitim amaçlı olarak karşılaştırmak ve hataları keşfetmek için kolayca yüklemenizi sağlamaktır. Gerçek kullanım için Jade yazılımını kendiniz derleyip manuel olarak kurmanızı tavsiye ederim.",
-      "keepConfig": "Yapılandırmayı koru"
+    "multipleBoards": {
+      "title": "Birden Fazla Versiyon Destekli",
+      "description": "Neredeyse tüm Jade-Diy donanım ve yazılım versiyonlarını destekler."
+    }
+  },
+  "instructions": {
+    "title": "Nasıl Kullanılır",
+    "steps": {
+      "1": "Jade-Diy cihazınızı bilgisayarınıza bağlayın.",
+      "2": "\"Bağla\" butonuna tıklayın ve çıkan menüden Jade-Diy cihazınızı seçin.",
+      "3": "Cihaz modelini seçin.",
+      "4": "Cihaz versiyonunu seçin.",
+      "5": "Formatı başlatmak için \"Formatlamaya Başla\" butonuna tıklayın.",
+      "6": "Formatlama işleminin tamamlanmasını bekleyin.",
+      "7": "Bağlantıyı kesin ve cihazınızı baştan başlatın."
     },
-    "features": {
-      "title": "Öne Çıkan Özellikler",
-      "fastFlashing": {
-        "title": "Hızlı Formatlama",
-        "description": "Jade-Diy cihazınızı saniyeler içinde formatlayın."
-      },
-      "webBased": {
-        "title": "Tarayıcı Tabanlı",
-        "description": "Bilgisayarınıza kurulum gerektirmez, direkt tarayıcınızı kullanın."
-      },
-      "multipleBoards": {
-        "title": "Birden Fazla Versiyon Destekli",
-        "description": "Neredeyse tüm Jade-Diy donanım ve yazılım versiyonlarını destekler."
-      }
+    "moreInfo": "Daha detaylı talimatlara dokümantasyondan ulaşabilirsiniz:",
+    "documentation": "dokümantasyon"
+  },
+  "status": {
+    "connecting": "Cihazınız bağlanıyor...",
+    "connected": "Bağlantı başarılı!",
+    "selectBoth": "Lütfen cihaz modeli ve versiyonunu seçin",
+    "connectFirst": "Lütfen önce cihazınızı bağlayın",
+    "preparing": "Formatlamaya hazırlanıyor...",
+    "flashing": "Formatlanıyor: {{percent}}% tamamlandı",
+    "completed": "Formatlama tamamlandı. Cihaz baştan başlatılıyor...",
+    "success": "Formatlama başarıyla tamamlandı! Cihaz baştan başlatıldı.",
+    "loggingStarted": "Loglama başlatıldı...",
+    "connectionFailed": "Bağlantı başarısız",
+    "disconnectError": "Bağlantı kesilemedi",
+    "flashingFailed": "Yükleme başarısız",
+    "loggingError": "Seri günlük kaydı başarısız"
+  },
+  "errors": {
+    "browserCompatibility": {
+      "title": "Tarayıcı Uyumluluk Hatası",
+      "description": "Bu uygulama, Chromium tabanlı tarayıcı (Google Chrome, Microsoft Edge veya Brave gibi) gerektirir. Lütfen uyumlu bir tarayıcı ile tekrar deneyin."
     },
-    "instructions": {
-      "title": "Nasıl Kullanılır",
-      "steps": {
-        "1": "Jade-Diy cihazınızı bilgisayarınıza bağlayın.",
-        "2": "\"Bağla\" butonuna tıklayın ve çıkan menüden Jade-Diy cihazınızı seçin.",
-        "3": "Cihaz modelini seçin.",
-        "4": "Cihaz versiyonunu seçin.",
-        "5": "Formatı başlatmak için \"Formatlamaya Başla\" butonuna tıklayın.",
-        "6": "Formatlama işleminin tamamlanmasını bekleyin.",
-        "7": "Bağlantıyı kesin ve cihazınızı baştan başlatın."
-      },
-      "moreInfo": "Daha detaylı talimatlara dokümantasyondan ulaşabilirsiniz:",
-      "documentation": "dokümantasyon"
-    },
-    "status": {
-      "connecting": "Cihazınız bağlanıyor...",
-      "connected": "Bağlantı başarılı!",
-      "selectBoth": "Lütfen cihaz modeli ve versiyonunu seçin",
-      "connectFirst": "Lütfen önce cihazınızı bağlayın",
-      "preparing": "Formatlamaya hazırlanıyor...",
-      "flashing": "Formatlanıyor: {{percent}}% tamamlandı",
-      "completed": "Formatlama tamamlandı. Cihaz baştan başlatılıyor...",
-      "success": "Formatlama başarıyla tamamlandı! Cihaz baştan başlatıldı.",
-      "loggingStarted": "Loglama başlatıldı..."
-    },
-    "errors": {
-      "browserCompatibility": {
-        "title": "Tarayıcı Uyumluluk Hatası",
-        "description": "Bu uygulama, Chromium tabanlı tarayıcı (Google Chrome, Microsoft Edge veya Brave gibi) gerektirir. Lütfen uyumlu bir tarayıcı ile tekrar deneyin."
-      }
+    "serial": {
+      "noPortSelected": "Tarayıcı penceresinde hiçbir cihaz seçilmedi. Tekrar Bağlan'a tıklayıp kartını seç (macOS'ta genelde \"usbserial\" veya \"wchusbserial\" olarak görünür).",
+      "portBusy": "Seri port zaten kullanımda. Bu sayfanın diğer sekmelerini, Arduino/ESP-IDF seri monitörünü veya portu kullanan terminali kapatıp tekrar dene.",
+      "bootloader": "Cihaz yanıt vermedi. Kabloyu çıkarıp tekrar tak veya Yüklemeyi Başlat'a tıklarken BOOT düğmesini basılı tut ve yükleme başlayınca bırak."
     }
   }
-
+}

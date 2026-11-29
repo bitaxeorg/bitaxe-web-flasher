@@ -50,11 +50,40 @@ const bufferToBinaryString = (buffer: ArrayBuffer) => {
   return binary;
 };
 
+// Jade logs at the standard ESP-IDF console baud rate.
+const LOG_BAUD_RATE = 115200;
+
 const parseAddress = (address: string | number) =>
   typeof address === 'number' ? address : parseInt(address, 16);
 
 const getFileLabel = (file: FirmwareFileDescriptor, index: number) =>
   file.label ?? file.path.split('/').pop() ?? `Part ${index + 1}`;
+
+const getErrorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : String(error);
+
+/**
+ * Web Serial surfaces very terse errors. Map the common ones to an explanation
+ * the user can act on, and fall back to the raw message for anything else.
+ */
+const describeSerialError = (
+  error: unknown,
+  t: (key: string) => string,
+) => {
+  const message = getErrorMessage(error);
+
+  if (/No port selected/i.test(message)) {
+    return t('errors.serial.noPortSelected');
+  }
+  if (/Failed to open serial port|already open|access denied|in use/i.test(message)) {
+    return t('errors.serial.portBusy');
+  }
+  if (/Failed to connect with the device|Timeout|invalid head of packet/i.test(message)) {
+    return t('errors.serial.bootloader');
+  }
+
+  return message;
+};
 
 export default function LandingHero() {
   const { t } = useTranslation();
@@ -69,6 +98,7 @@ export default function LandingHero() {
   const [isPanelOpen, setIsPanelOpen] = useState(false)
   const [isChromiumBased, setIsChromiumBased] = useState(true)
   const serialPortRef = useRef<any>(null)
+  const isPortOpenRef = useRef(false)
   const terminalRef = useRef<Terminal | null>(null)
   const terminalContainerRef = useRef<HTMLDivElement>(null)
   const readerRef = useRef<ReadableStreamDefaultReader | null>(null)
@@ -96,9 +126,9 @@ export default function LandingHero() {
   }, [selectedDevice, selectedBoardVersion, selectedFirmware]);
 
   useEffect(() => {
-    const userAgent = navigator.userAgent.toLowerCase();
-    const isChromium = /chrome|chromium|crios|edge/i.test(userAgent);
-    setIsChromiumBased(isChromium);
+    // What actually matters is the Web Serial API, not the browser name.
+    // Chrome, Edge, Brave, Opera and Arc have it; Safari and Firefox do not.
+    setIsChromiumBased(typeof navigator !== 'undefined' && 'serial' in navigator);
   }, []);
 
   useEffect(() => {
@@ -125,26 +155,59 @@ export default function LandingHero() {
     };
   }, [isLogging, t]);
 
+  const openPort = async (baudRate: number) => {
+    const port = serialPortRef.current
+    if (!port) {
+      throw new Error('No serial port selected')
+    }
+    if (isPortOpenRef.current) {
+      return
+    }
+    await port.open({
+      baudRate,
+      dataBits: 8,
+      stopBits: 1,
+      parity: 'none',
+      flowControl: 'none'
+    })
+    isPortOpenRef.current = true
+  }
+
+  const closePort = async () => {
+    const port = serialPortRef.current
+    if (!port || !isPortOpenRef.current) {
+      isPortOpenRef.current = false
+      return
+    }
+    try {
+      await port.close()
+    } finally {
+      isPortOpenRef.current = false
+    }
+  }
+
   const handleConnect = async () => {
     setIsConnecting(true)
     setStatus(t('status.connecting'))
 
     try {
       const port = await navigator.serial.requestPort()
-      await port.open({
-        baudRate: 115200,
-        dataBits: 8,
-        stopBits: 1,
-        parity: 'none',
-        flowControl: 'none'
-      })
-
       serialPortRef.current = port
+
+      // Open once to make sure the port is really usable (it fails here if
+      // another tab, an IDE or a serial monitor still holds it), then release
+      // it again. Holding the port open while idle is what makes a second tab
+      // or a page reload fail with "Failed to open serial port".
+      await openPort(115200)
+      await closePort()
+
       setIsConnected(true)
       setStatus(t('status.connected'))
     } catch (error) {
       console.error('Connection failed:', error)
-      setStatus(`${t('status.connectionFailed')}: ${error instanceof Error ? error.message : String(error)}`)
+      serialPortRef.current = null
+      isPortOpenRef.current = false
+      setStatus(`${t('status.connectionFailed')}: ${describeSerialError(error, t)}`)
     } finally {
       setIsConnecting(false)
     }
@@ -155,15 +218,15 @@ export default function LandingHero() {
       await stopSerialLogging();
     }
     try {
-      if (serialPortRef.current?.readable) {
-        await serialPortRef.current.close();
-      }
+      await closePort();
       serialPortRef.current = null;
       setIsConnected(false)
       setStatus("")
     } catch (error) {
       console.error('Disconnect error:', error);
-      setStatus(`${t('status.disconnectError')}: ${error instanceof Error ? error.message : String(error)}`);
+      serialPortRef.current = null;
+      setIsConnected(false)
+      setStatus(`${t('status.disconnectError')}: ${describeSerialError(error, t)}`);
     }
   }
 
@@ -177,61 +240,65 @@ export default function LandingHero() {
       return;
     }
 
+    // Always (re)open at the device log baud rate. After a flash the port is
+    // left at the much faster flashing baud rate, which only produces garbage.
     try {
-      setIsLogging(true);
-      const port = serialPortRef.current;
+      await closePort();
+      await openPort(LOG_BAUD_RATE);
+    } catch (error) {
+      console.error('Serial logging error:', error);
+      setStatus(`${t('status.loggingError')}: ${describeSerialError(error, t)}`);
+      return;
+    }
 
-      // First ensure any existing connections are cleaned up
-      if (readerRef.current) {
-        await readerRef.current.cancel();
-      }
-      if (readableStreamClosedRef.current) {
-        await readableStreamClosedRef.current;
-      }
+    setIsLogging(true);
+    const port = serialPortRef.current;
 
+    try {
       // Set up text decoder stream
       const decoder = new TextDecoderStream();
-      const inputDone = port.readable.pipeTo(decoder.writable);
-      const inputStream = decoder.readable;
-      const reader = inputStream.getReader();
+      // Cancelling the reader aborts this pipe; that rejection is expected.
+      const inputDone = port.readable.pipeTo(decoder.writable).catch(() => { });
+      const reader = decoder.readable.getReader();
 
       textDecoderRef.current = decoder;
       readableStreamClosedRef.current = inputDone;
       readerRef.current = reader;
 
-      try {
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) {
-            reader.releaseLock();
-            break;
-          }
-          terminalRef.current?.write(value);
-          logsRef.current += value;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) {
+          break;
         }
-      } catch (error) {
-        console.error('Error in read loop:', error);
+        terminalRef.current?.write(value);
+        logsRef.current += value;
       }
     } catch (error) {
-      console.error('Serial logging error:', error);
-      setStatus(`${t('status.loggingError')}: ${error instanceof Error ? error.message : String(error)}`);
+      console.error('Error in read loop:', error);
+    } finally {
+      try {
+        readerRef.current?.releaseLock();
+      } catch {
+        // the reader is already released when logging was stopped explicitly
+      }
+      readerRef.current = null;
+      setIsLogging(false);
     }
-    setIsLogging(false);
   };
 
   const stopSerialLogging = async () => {
     try {
       if (readerRef.current) {
-        await readerRef.current.cancel();
+        await readerRef.current.cancel().catch(() => { });
         readerRef.current = null;
       }
       if (readableStreamClosedRef.current) {
         await readableStreamClosedRef.current;
         readableStreamClosedRef.current = null;
       }
-      if (textDecoderRef.current) {
-        textDecoderRef.current = null;
-      }
+      textDecoderRef.current = null;
+      // Release the port again so a flash, another tab or esptool can take it.
+      await closePort();
     } catch (error) {
       console.error('Error stopping serial logging:', error);
     } finally {
@@ -271,27 +338,27 @@ export default function LandingHero() {
     setIsFlashing(true)
     setStatus(t('status.preparing'))
 
+    let transport: Transport | null = null
+
     try {
       // Stop logging if it's active
       if (isLogging) {
         await stopSerialLogging();
       }
 
-      // Close the current connection
-      if (serialPortRef.current.readable) {
-        await serialPortRef.current.close();
-      }
+      // Hand a closed port to esptool-js: it opens it itself.
+      await closePort();
 
       if (!firmware) {
         throw new Error('No firmware available for the selected device and board version')
       }
 
       // Create transport and ESPLoader for flashing
-      const transport = new Transport(serialPortRef.current);
+      transport = new Transport(serialPortRef.current);
       const loader = new ESPLoader({
         transport,
-        baudrate: firmware.baudRate ?? board?.baudRate ?? 115200,
-        romBaudrate: 115200,
+        baudrate: firmware.baudRate ?? board?.baudRate ?? LOG_BAUD_RATE,
+        romBaudrate: LOG_BAUD_RATE,
         terminal: {
           clean() { },
           writeLine() { },
@@ -300,6 +367,7 @@ export default function LandingHero() {
       });
 
       await loader.main();
+      isPortOpenRef.current = true;
 
       const firmwareFiles = firmware.files ?? [];
       const isMultiPartFirmware = firmwareFiles.length > 0;
@@ -397,8 +465,18 @@ export default function LandingHero() {
       setStatus(t('status.success'))
     } catch (error) {
       console.error('Flashing failed:', error)
-      setStatus(`${t('status.flashingFailed')}: ${error instanceof Error ? error.message : String(error)}. Please try again.`)
+      setStatus(`${t('status.flashingFailed')}: ${describeSerialError(error, t)}`)
     } finally {
+      // Release the port. esptool-js leaves it open at the flashing baud rate,
+      // which blocks other tools and makes the serial log unreadable.
+      if (transport) {
+        try {
+          await transport.disconnect()
+        } catch (closeError) {
+          console.error('Error releasing the serial port:', closeError)
+        }
+      }
+      isPortOpenRef.current = false
       setIsFlashing(false)
     }
   }

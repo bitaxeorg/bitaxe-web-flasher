@@ -1,81 +1,88 @@
 {
-    "common": {
-        "theme": "Doch",
-        "language": "Hol",
-        "dark": "Hurgh",
-        "light": "wov"
+  "common": {
+    "theme": "Doch",
+    "language": "Hol",
+    "dark": "Hurgh",
+    "light": "wov"
+  },
+  "header": {
+    "home": "juH",
+    "features": "chutmey",
+    "instructions": "ra'ghom"
+  },
+  "hero": {
+    "title": "Jade-Diy Daqvo' Web lo'",
+    "description": "yItlhob, yIwIv Segh 'ej 'ay' 'ej lo'choH Hoch. nIS pagh luch.",
+    "getStarted": "ghItlhchoH",
+    "connect": "chel",
+    "disconnect": "teq",
+    "selectDevice": "jan yIwIv",
+    "selectBoard": "janHom 'ay' yIwIv",
+    "selectFirmware": "ngoq Segh yIwIv",
+    "loadingFirmware": "ngoq Segh lu'...",
+    "startFlashing": "ghItlhchoH",
+    "flashing": "ghItlhqa'...",
+    "startLogging": "De' ghItlhchoH",
+    "stopLogging": "De' ghoSchoH",
+    "downloadLogs": "De' nIH",
+    "loggingDescription": "chel jan, ghItlh De', nIH 'ach neH le'vaD.",
+    "loggingDisclaimer": "All firmware hosted on this site was personally compiled by Sandmann. I, Sandmann, make no guarantees regarding misuse of the system or security issues. This site exists so you can install older Jade DIY versions for comparison, education, and bug hunting. For real missions you should compile Jade yourself and install it manually.",
+    "keepConfig": "nugh rI' choq"
+  },
+  "features": {
+    "title": "nIvmo' chutmey",
+    "fastFlashing": {
+      "title": "tugh ghItlhqa'",
+      "description": "Jade-Diy yItlhqa' 'ej poH puS."
     },
-    "header": {
-        "home": "juH",
-        "features": "chutmey",
-        "instructions": "ra'ghom"
+    "webBased": {
+      "title": "Web lo'",
+      "description": "lutlh luch nISbe'. tlhogh lo'."
     },
-    "hero": {
-        "title": "Jade-Diy Daqvo' Web lo'",
-        "description": "yItlhob, yIwIv Segh 'ej 'ay' 'ej lo'choH Hoch. nIS pagh luch.",
-        "getStarted": "ghItlhchoH",
-        "connect": "chel",
-        "disconnect": "teq",
-        "selectDevice": "jan yIwIv",
-        "selectBoard": "janHom 'ay' yIwIv",
-        "selectFirmware": "ngoq Segh yIwIv",
-        "loadingFirmware": "ngoq Segh lu'...",
-        "startFlashing": "ghItlhchoH",
-        "flashing": "ghItlhqa'...",
-        "startLogging": "De' ghItlhchoH",
-        "stopLogging": "De' ghoSchoH",
-        "downloadLogs": "De' nIH",
-        "loggingDescription": "chel jan, ghItlh De', nIH 'ach neH le'vaD.",
-
-        "loggingDisclaimer": "All firmware hosted on this site was personally compiled by Sandmann. I, Sandmann, make no guarantees regarding misuse of the system or security issues. This site exists so you can install older Jade DIY versions for comparison, education, and bug hunting. For real missions you should compile Jade yourself and install it manually.",
-        "keepConfig": "nugh rI' choq"
-    },
-    "features": {
-        "title": "nIvmo' chutmey",
-        "fastFlashing": {
-            "title": "tugh ghItlhqa'",
-            "description": "Jade-Diy yItlhqa' 'ej poH puS."
-        },
-        "webBased": {
-            "title": "Web lo'",
-            "description": "lutlh luch nISbe'. tlhogh lo'."
-        },
-        "multipleBoards": {
-            "title": "janHom law'",
-            "description": "Jade-Diy janHom law' qutlh."
-        }
-    },
-    "instructions": {
-        "title": "chay' lo'",
-        "steps": {
-            "1": "jan Jade-Diy yIchel ghap De'wI'.",
-            "2": "\"chel jan\" yI'uy' 'ej lutlh popUp pong yIwIv.",
-            "3": "jan Segh yIwIv 'ej ghoch.",
-            "4": "janHom 'ay' Segh yIwIv.",
-            "5": "\"ghItlhchoH\" yI'uy'.",
-            "6": "ghItlhqa' rIn lo'laHghach.",
-            "7": "teq 'ej qet jan."
-        },
-        "moreInfo": "nIteb je SughwI' ghojwI'",
-        "documentation": "De'"
-    },
-    "status": {
-        "connecting": "chel jan...",
-        "connected": "chelqa'chu'!",
-        "selectBoth": "jan Segh 'ej janHom 'ay' yIwIv",
-        "connectFirst": "jan chelpa' Datu'",
-        "preparing": "ghItlhqa' tugh...",
-        "downloadFirmware": "Downloading firmware...",
-        "flashing": "ghItlhqa': {{percent}}% rIn",
-        "completed": "ghItlhqa' rIn. jan taghqa'...",
-        "success": "ghItlhqa' chu'! jan taghqa'.",
-        "loggingStarted": "De' ghItlhqa'..."
-    },
-    "errors": {
-        "browserCompatibility": {
-            "title": "ngeb browser ngoD",
-            "description": "Qo' browser tlhogh Ha'DIbaHpu' 'ej chuqmey (Hoch Google Chrome, Microsoft Edge, Brave) lo'. tlhogh tlhogh ghItlhqa' bIra'."
-        }
+    "multipleBoards": {
+      "title": "janHom law'",
+      "description": "Jade-Diy janHom law' qutlh."
     }
+  },
+  "instructions": {
+    "title": "chay' lo'",
+    "steps": {
+      "1": "jan Jade-Diy yIchel ghap De'wI'.",
+      "2": "\"chel jan\" yI'uy' 'ej lutlh popUp pong yIwIv.",
+      "3": "jan Segh yIwIv 'ej ghoch.",
+      "4": "janHom 'ay' Segh yIwIv.",
+      "5": "\"ghItlhchoH\" yI'uy'.",
+      "6": "ghItlhqa' rIn lo'laHghach.",
+      "7": "teq 'ej qet jan."
+    },
+    "moreInfo": "nIteb je SughwI' ghojwI'",
+    "documentation": "De'"
+  },
+  "status": {
+    "connecting": "chel jan...",
+    "connected": "chelqa'chu'!",
+    "selectBoth": "jan Segh 'ej janHom 'ay' yIwIv",
+    "connectFirst": "jan chelpa' Datu'",
+    "preparing": "ghItlhqa' tugh...",
+    "downloadFirmware": "Downloading firmware...",
+    "flashing": "ghItlhqa': {{percent}}% rIn",
+    "completed": "ghItlhqa' rIn. jan taghqa'...",
+    "success": "ghItlhqa' chu'! jan taghqa'.",
+    "loggingStarted": "De' ghItlhqa'...",
+    "connectionFailed": "Qagh chel",
+    "disconnectError": "chelHa' Qagh",
+    "flashingFailed": "Qagh ghItlh",
+    "loggingError": "Qagh serial ghItlh"
+  },
+  "errors": {
+    "browserCompatibility": {
+      "title": "ngeb browser ngoD",
+      "description": "Qo' browser tlhogh Ha'DIbaHpu' 'ej chuqmey (Hoch Google Chrome, Microsoft Edge, Brave) lo'. tlhogh tlhogh ghItlhqa' bIra'."
+    },
+    "serial": {
+      "noPortSelected": "jan wIvbe'lu'. \"Connect\" yIqIp je jan yIwIv (macOS: \"usbserial\" ghap \"wchusbserial\").",
+      "portBusy": "lo'lu'taH serial port. latlh tab, serial monitor, terminal je yISoQmoH, ghIq yInID.",
+      "bootloader": "jang jan. cable yIteq 'ej yIchel, ghap BOOT yI'uch 'ej \"Start Flashing\" yIqIp."
+    }
+  }
 }
-

@@ -1,81 +1,90 @@
 {
-    "common": {
-      "theme": "Theme",
-      "language": "Language",
-      "dark": "Dark",
-      "light": "Light"
+  "common": {
+    "theme": "Theme",
+    "language": "Language",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "header": {
+    "home": "Home",
+    "features": "Features",
+    "instructions": "Instructions"
+  },
+  "hero": {
+    "title": "Flash Your Jade-Diy Directly from the Web",
+    "description": "Connect your device, select your model and board version, and start flashing immediately. No setup required.",
+    "getStarted": "Get Started",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "selectDevice": "Select device",
+    "selectModel": "Select model",
+    "modelCount": "{{count}} models",
+    "selectBoard": "Select board version",
+    "selectFirmware": "Select firmware version",
+    "loadingFirmware": "Loading firmware versions...",
+    "startFlashing": "Start Flashing",
+    "flashing": "Flashing...",
+    "startLogging": "Start Logging",
+    "stopLogging": "Stop Logging",
+    "downloadLogs": "Download Logs",
+    "loggingDescription": "Connect your device, log the serial data and download it later on.",
+    "loggingDisclaimer": "All firmware hosted on this site was personally compiled by Sandmann. I, Sandmann, do not assume responsibility for any misuse of the system or security failures. The purpose of this site is to let you easily install older Jade DIY versions for educational comparison and bug discovery. For real-world use I recommend compiling the Jade software yourself and installing it manually.",
+    "keepConfig": "Keep configuration"
+  },
+  "features": {
+    "title": "Key Features",
+    "fastFlashing": {
+      "title": "Fast Flashing",
+      "description": "Flash your Jade-Diy in seconds, not minutes."
     },
-    "header": {
-      "home": "Home",
-      "features": "Features",
-      "instructions": "Instructions"
+    "webBased": {
+      "title": "Web-Based",
+      "description": "No need for special software. Use your web browser."
     },
-    "hero": {
-      "title": "Flash Your Jade-Diy Directly from the Web",
-      "description": "Connect your device, select your model and board version, and start flashing immediately. No setup required.",
-      "getStarted": "Get Started",
-      "connect": "Connect",
-      "disconnect": "Disconnect",
-      "selectDevice": "Select device",
-      "selectModel": "Select model",
-      "modelCount": "{{count}} models",
-      "selectBoard": "Select board version",
-      "selectFirmware": "Select firmware version",
-      "loadingFirmware": "Loading firmware versions...",
-      "startFlashing": "Start Flashing",
-      "flashing": "Flashing...",
-      "startLogging": "Start Logging",
-      "stopLogging": "Stop Logging",
-      "downloadLogs": "Download Logs",
-      "loggingDescription": "Connect your device, log the serial data and download it later on.",
-      "loggingDisclaimer": "All firmware hosted on this site was personally compiled by Sandmann. I, Sandmann, do not assume responsibility for any misuse of the system or security failures. The purpose of this site is to let you easily install older Jade DIY versions for educational comparison and bug discovery. For real-world use I recommend compiling the Jade software yourself and installing it manually.",
-      "keepConfig": "Keep configuration"
+    "multipleBoards": {
+      "title": "Multiple Boards",
+      "description": "Support for various Jade-Diy boards and modules."
+    }
+  },
+  "instructions": {
+    "title": "How to Use",
+    "steps": {
+      "1": "Connect your Jade-Diy to your computer.",
+      "2": "Click \"Connect Device\" and select your device from the popup.",
+      "3": "Select your device model from the dropdown.",
+      "4": "Choose the appropriate board version.",
+      "5": "Click \"Start Flashing\" to begin the process.",
+      "6": "Wait for the flashing process to complete.",
+      "7": "Disconnect and reset your device."
     },
-    "features": {
-      "title": "Key Features",
-      "fastFlashing": {
-        "title": "Fast Flashing",
-        "description": "Flash your Jade-Diy in seconds, not minutes."
-      },
-      "webBased": {
-        "title": "Web-Based",
-        "description": "No need for special software. Use your web browser."
-      },
-      "multipleBoards": {
-        "title": "Multiple Boards",
-        "description": "Support for various Jade-Diy boards and modules."
-      }
+    "moreInfo": "For more detailed instructions, please refer to our",
+    "documentation": "documentation"
+  },
+  "status": {
+    "connecting": "Connecting to device...",
+    "connected": "Connected successfully!",
+    "selectBoth": "Please select both device model and board version",
+    "connectFirst": "Please connect to a device first",
+    "preparing": "Preparing to flash...",
+    "downloadFirmware": "Downloading firmware...",
+    "flashing": "Flashing: {{percent}}% complete",
+    "completed": "Flashing completed. Restarting device, please wait...",
+    "success": "Flashing completed successfully! Device has been restarted.",
+    "loggingStarted": "Serial logging started...",
+    "connectionFailed": "Connection failed",
+    "disconnectError": "Could not disconnect",
+    "flashingFailed": "Flashing failed",
+    "loggingError": "Serial logging failed"
+  },
+  "errors": {
+    "browserCompatibility": {
+      "title": "Browser Compatibility Error",
+      "description": "This application requires a Chromium-based browser (such as Google Chrome, Microsoft Edge, or Brave) to function properly. Please switch to a compatible browser and try again."
     },
-    "instructions": {
-      "title": "How to Use",
-      "steps": {
-        "1": "Connect your Jade-Diy to your computer.",
-        "2": "Click \"Connect Device\" and select your device from the popup.",
-        "3": "Select your device model from the dropdown.",
-        "4": "Choose the appropriate board version.",
-        "5": "Click \"Start Flashing\" to begin the process.",
-        "6": "Wait for the flashing process to complete.",
-        "7": "Disconnect and reset your device."
-      },
-      "moreInfo": "For more detailed instructions, please refer to our",
-      "documentation": "documentation"
-    },
-    "status": {
-      "connecting": "Connecting to device...",
-      "connected": "Connected successfully!",
-      "selectBoth": "Please select both device model and board version",
-      "connectFirst": "Please connect to a device first",
-      "preparing": "Preparing to flash...",
-      "downloadFirmware": "Downloading firmware...",
-      "flashing": "Flashing: {{percent}}% complete",
-      "completed": "Flashing completed. Restarting device, please wait...",
-      "success": "Flashing completed successfully! Device has been restarted.",
-      "loggingStarted": "Serial logging started..."
-    },
-    "errors": {
-      "browserCompatibility": {
-        "title": "Browser Compatibility Error",
-        "description": "This application requires a Chromium-based browser (such as Google Chrome, Microsoft Edge, or Brave) to function properly. Please switch to a compatible browser and try again."
-      }
+    "serial": {
+      "noPortSelected": "No device was selected in the browser dialog. Click Connect again and pick your board (on macOS it usually shows up as \"usbserial\" or \"wchusbserial\").",
+      "portBusy": "The serial port is already in use. Close any other tab of this page, the Arduino/ESP-IDF serial monitor or any terminal using the port, then try again.",
+      "bootloader": "The device did not answer. Unplug and replug it, or hold the BOOT button while clicking Start Flashing, then release it once flashing starts."
     }
   }
+}
