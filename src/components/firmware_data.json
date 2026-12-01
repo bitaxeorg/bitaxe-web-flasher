@@ -56,6 +56,14 @@
             ]
         },
         {
+            "name": "NerdAxe Gaia (1 x BM1373)",
+            "file": "NerdAxeGaia",
+            "variants": [
+                "cpp",
+                "rust"
+            ]
+        },
+        {
             "name": "NerdOCTAXE+ (8 x BM1368)",
             "file": "NerdOCTAXE+",
             "variants": [
